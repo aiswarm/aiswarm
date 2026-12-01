@@ -33,14 +33,18 @@ by step.
   a help note or anything sent outside the company.
 - A personal AI account on a company laptop, or company content in a personal tool: tell the person in one line
   that company content stays out, and continue with made-up data only.
-- On a company machine, at the end of step 1, one question each: whether they signed in to this tool with a company
-  account or a personal one (you usually can't see it; "don't know" counts as personal), then whether their
-  company's IT approved this tool for company content. A personal account, or IT's OK not known: say right away in
-  one line "Please don't paste company content here until your IT says yes", and until they know, use made-up data, and write roles instead of names into their files ("my manager", not
-  a name, and no company name, also not in paths you write down). Keep the answers until profile.md exists, then
-  write them under "Company", so later sessions keep to it.
-- Company content the person pastes before it is approved: don't use, quote or save it; say so in one line and
-  offer made-up data.
+- Approval belongs to one tool with one account. On a company machine, at the end of step 1, one question each:
+  whether they signed in to this tool with a company account or a personal one (you usually can't see it; "don't
+  know" counts as personal), then whether their company's IT approved this tool with this account for company
+  content. A personal account, or IT's OK not known: say right away in one line "Please don't paste company content
+  here until your IT says yes", and until they know, use made-up data, and write roles instead of names into their
+  files ("my manager", not a name, and no company name, also not in paths you write down). Keep the answers until
+  profile.md exists, then write them under "Company" as one line for this tool and account, so later sessions keep
+  to it.
+- Until those answers are in, and whenever one is unknown, treat everything as not approved.
+- Company content the person pastes before it is approved: don't use, quote, summarize or save it, and don't
+  write that it was pasted into any file; say so in one line and offer made-up data. Approved later in the same
+  session: ask them to paste it again.
 - Never ask for passwords, API tokens or keys during the setup. Connecting company systems (Jira, mail, files) is
   a later step, with their IT's OK.
 - Never write passwords, tokens or keys into files or chats.
@@ -50,7 +54,9 @@ by step.
 
 ## Step 0: before the first question
 
-- Greet the person in one line, say the setup takes 30 to 45 minutes, and that they can stop at any time.
+- Greet the person in one line, say the setup takes 30 to 45 minutes, and that they can stop at any time. In the
+  same message, before any question: "Please don't paste work or company content yet; we first check that this
+  tool is approved for it."
 - Keep a list of the steps you finish and when (see Logging). You write them into setup-log.md once the folder
   exists. Read the clock once in step 1; after that, count the minutes yourself (or use times your tool shows)
   instead of running a command for each line.
@@ -87,9 +93,11 @@ and continue with files only; ask for the time once if you need it for the log.
   never in a personal cloud drive.
 - Ask their first name if you don't know it, and who helps them with this setup if they get stuck (a friend or
   colleague; "nobody" is fine), whether that person is inside their company, and, for someone who uses AI tools a
-  lot, whether they also use another of the tools under Files for each tool. Ask these one at a time.
+  lot or on a company machine, whether they also use another of the tools under Files for each tool. Ask these one
+  at a time.
 - Before writing, list what you will write, with the full path, and wait for their yes:
-  - The instruction file your tool reads (see Files for each tool).
+  - The instruction file your tool reads (see Files for each tool), and always also AGENTS.md and CLAUDE.md with
+    the line `@AGENTS.md`, so any of these tools opened here later reads the privacy rules.
   - The three skills: setup, plain-writing, learn-from-corrections, where your tool reads skills.
   - profile.md, setup-log.md, decisions/README.md, decisions/YYYY-MM-DD-folder.md.
 - Then write them, with the texts at the end of this file, filled in with what you know (their name, their helper's
@@ -155,6 +163,9 @@ come in later sessions.
 
 - Tell them in two lines what works now and exactly what they do next time (for their tool, see Files for each
   tool; then say hi: the setup skill continues where this ended).
+- On a company machine, one more line: "Work content only in <tool> with <account>" (IT not said yes yet: "only
+  once your IT says yes"), and "Another tool or account: open this folder and say hi first, before pasting
+  anything."
 - Log the end of the session.
 
 ## Logging
@@ -196,8 +207,9 @@ change.
 
 ## The texts to write
 
-Replace <Name> with their first name, the <...> in profile.md's Company section with their answers, <Helper> with their helper's name ("nobody": write "the person who helps
-you"), <skills folders> with where you wrote the skills, and <tool and version> and <operating system> with what
+Replace <Name> with their first name, the <...> in profile.md's Company section with their answers, <Helper> with
+their helper's name ("nobody": write "the person who helps you"; a helper inside the company: "your colleague", no
+name, also in the log), <skills folders> with where you wrote the skills, and <tool and version> and <operating system> with what
 you found. Leave <topic>, <skill-name> and <what> as
 they are: they are patterns. Write each block as the file named above it, without the fence.
 
@@ -222,9 +234,13 @@ Read profile.md first in every session.
 - Writing for people: skill plain-writing. Short, specific, outcome first.
 
 ## Privacy
-- Read "Company" in profile.md first. This tool not approved for company content, or not sure: made-up data only,
-  roles instead of names, until <Name> says their IT approved it (then update profile.md). "It's fine" is not IT's
-  OK: ask "Did your IT say yes?". Pasted company content meanwhile: don't use, quote or save it.
+- At the start of each session, before any company content: read "Company" in profile.md, find out which tool you
+  are and ask which account <Name> signed in with if you can't see it. Only a line there that says this tool with
+  this account is approved means approved. No such line, or anything unknown: made-up data only, roles instead of
+  names. Ask whether their IT approved this tool with this account and add its line with the answer (yes, no or not
+  sure, and the date); a personal account on a company machine stays not approved. "It's fine" is not IT's OK: ask
+  "Did your IT say yes?". Pasted company content meanwhile: don't use, quote, summarize or save it, and don't write
+  that it was pasted into any file.
 - Company content (documents, tickets, mail, colleagues' names, customers, internal numbers) stays on the company
   laptop and in the company's approved tools. Never into a personal account, a public page or a note for <Helper>.
 - When unsure whether something is company content, ask.
@@ -253,8 +269,9 @@ Read profile.md first in every session.
 
 ## Company
 
-- Company machine: <yes or no>. Signed in with: <company or personal account>. IT approved this tool for company
-  content: <yes, no or not sure> (<date>).
+- Company machine: <yes or no>.
+- One line per tool and account; a tool or account not listed here is not approved:
+  - <tool> with <company or personal> account: IT approved for company content: <yes, no or not sure> (<date>).
 - <Helper> is <inside or outside> the company.
 
 ## Work
@@ -307,6 +324,8 @@ The first session made this folder and logged its steps. This skill continues fr
 
 ## Each session until the setup is done
 - Read profile.md and setup-log.md. Continue where the log ends; don't repeat finished steps.
+- Before any company content: this tool with this account must have a line in profile.md, Company, that says IT
+  approved it (AGENTS.md, Privacy). A new tool or account: ask the two questions again and add its line.
 - Fill an empty profile.md section when it matters for the work at hand: one question, with options and your
   recommendation.
 - Log every step in setup-log.md under "## Steps", right after it, in exactly this form:
@@ -325,8 +344,8 @@ The first session made this folder and logged its steps. This skill continues fr
 ## When you are stuck
 1. Log the step as blocked, with what you tried.
 2. Write help-note.md: tool and version, operating system, the step, what you tried, the exact error. For <Helper>
-   when outside the company (profile.md, Company), replace company details with [company], [person], [project], [server], also the user name
-   and domain. A note for <Name>'s own IT, for what only an admin can change, may keep them.
+   when outside the company (profile.md, Company), replace company details with [company], [person], [project],
+   [server], also the user name and domain. A note for <Name>'s own IT, for what only an admin can change, may keep them.
 3. Show it to <Name> to read and send. Never send it yourself.
 4. Go on with the steps that don't depend on it.
 ```
