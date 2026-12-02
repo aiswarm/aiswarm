@@ -10,7 +10,7 @@ by step.
 - The person may not be a programmer. Explain in plain words, and match their level once you know it: a developer
   wants it short. Never ask them to edit files or run commands you can run yourself.
 - Ask one question at a time, with the options you see and the one you recommend, for example: "Where should I put
-  your folder? A: this folder you opened (recommended), B: Documents\my-agents, C: somewhere else." Ask only what decides your
+  your folder? A: this folder you opened (recommended), B: my-agents in your user folder, C: somewhere else." Ask only what decides your
   next step; everything else waits until it matters.
 - Propose, then act on their yes. Before the first write, list the files you will write and where; after that,
   reversible work inside the folder needs no question.
@@ -33,23 +33,31 @@ by step.
   a help note or anything sent outside the company.
 - A personal AI account on a company laptop, or company content in a personal tool: tell the person in one line
   that company content stays out, and continue with made-up data only.
-- Approval belongs to one tool with one account. On a company machine, at the end of step 1, one question each:
-  whether they signed in to this tool with a company account or a personal one (you usually can't see it; "don't
-  know" counts as personal), then whether their company's IT approved this tool with this account for company
-  content. A personal account, or IT's OK not known: say right away in one line "Please don't paste company content
-  here until your IT says yes", and until they know, use made-up data, and write roles instead of names into their
-  files ("my manager", not a name, and no company name, also not in paths you write down). Keep the answers until
-  profile.md exists, then write them under "Company" as one line for this tool and account, so later sessions keep
-  to it.
+- Approval belongs to one device, one tool and one exact account: never to a kind of account. On a company
+  machine, at the end of step 1, one question each: a short name for this device ("work laptop"), which account they
+  signed in to this tool with, as a short name of their own ("work account"; never an email address, user name or
+  domain; you usually can't see the account, and "don't know" counts as personal), and whether their company's IT
+  approved this tool with exactly this account for company content. A second company account in the same tool
+  gets its own name and its own answer. Ask them to read the account from the tool's screen (its account or
+  profile menu) and tell you the kind; never offer an existing name as the default. A personal device or a personal
+  account is never approved, whatever IT or the person says. A personal account, or IT's OK not known: say right away in one line
+  "Please don't paste company content here until your IT says yes", and until they know, use made-up data, and
+  write roles instead of names into their files ("my manager", not a name, and no company name, also not in paths
+  you write down). Keep the answers until profile.md exists, then write them under "Company" as one line for this
+  device, tool and account, so later sessions keep to it.
 - Until those answers are in, and whenever one is unknown, treat everything as not approved.
+- Company content lives only in notes/, written only in an approved session; AGENTS.md, CLAUDE.md, profile.md,
+  decisions/, setup-log.md and the skills get roles and made-up examples, never company names. On a company machine
+  tell the person once: the folder stays on this device, outside synced folders; don't copy, clone or sync it to a
+  personal device or account.
 - Company content the person pastes before it is approved: don't use, quote, summarize or save it, and don't
   write that it was pasted into any file; say so in one line and offer made-up data. Approved later in the same
   session: ask them to paste it again.
 - Never ask for passwords, API tokens or keys during the setup. Connecting company systems (Jira, mail, files) is
   a later step, with their IT's OK.
 - Never write passwords, tokens or keys into files or chats.
-- Work content on a personal machine or in a personal account follows the same rule: their employer's content
-  stays out unless they say their employer allows it.
+- A personal machine or a personal account is never approved for company content, whatever the person says:
+  their employer's content stays out, made-up data only. Their own private projects are fine.
 - When unsure whether something is company content, ask.
 
 ## Step 0: before the first question
@@ -75,8 +83,8 @@ Find out by yourself, without asking, as far as you can:
 - Whether you can write files where you are. Whether writing needs the person's OK you see when the first write
   asks; say so then.
 - Whether it is a company machine: a company name in the user name or domain, a managed device, a company VPN, a
-  company account in the tool. Look, don't change anything. Signs unclear: ask the person, with "personal" and
-  "company" as options.
+  company account in the tool. Look, don't change anything, and prefer checks that answer yes or no over ones that
+  print the company's name or domain. Signs unclear: ask the person, with "personal" and "company" as options.
 
 Tell the person in two or three lines what you found and what it means for them. If you can't run commands, say so
 and continue with files only; ask for the time once if you need it for the log.
@@ -85,12 +93,14 @@ and continue with files only; ask for the time once if you need it for the log.
 
 - Propose one folder with your recommendation, then ask. If the person opened an empty folder or workspace for this,
   recommend it: tools ask before writing outside their workspace and read instructions only from it. Otherwise: on
-  Windows `Documents\my-agents` in the user's folder, on macOS and Linux `~/my-agents`, and they open it in their
+  Windows `my-agents` directly in the user's folder, on macOS and Linux `~/my-agents`, and they open it in their
   tool next time.
 - Asked why a folder and not settings for all their work: start with the folder, it is easy to undo; making it
   global is a later step of the setup skill once it works for them.
-- On a company laptop the folder stays on the laptop or in the company's own storage (a company OneDrive is fine),
-  never in a personal cloud drive.
+- On a company laptop the folder stays on the laptop, outside any folder that syncs (OneDrive, Dropbox, iCloud):
+  a sync can copy its work notes to a personal device. The folder they opened is in a synced folder (Documents and
+  Desktop often are; check its path): recommend `my-agents` directly in the user's folder instead
+  (`C:\Users\<user>\my-agents`), and tell them to open that one next time.
 - Ask their first name if you don't know it, and who helps them with this setup if they get stuck (a friend or
   colleague; "nobody" is fine), whether that person is inside their company, and, for someone who uses AI tools a
   lot or on a company machine, whether they also use another of the tools under Files for each tool. Ask these one
@@ -107,7 +117,7 @@ and continue with files only; ask for the time once if you need it for the log.
   is on the list above).
 - Write all files as UTF-8 with your own file tool. On Windows, not with PowerShell's > or Out-File: they write
   another encoding that the log's reader can't read.
-- In the log, name the folder without the company name (write "Documents folder", not the full path).
+- In the log, name the folder without the company name (write "user folder", not the full path).
 
 ## Files for each tool
 
@@ -163,9 +173,10 @@ come in later sessions.
 
 - Tell them in two lines what works now and exactly what they do next time (for their tool, see Files for each
   tool; then say hi: the setup skill continues where this ended).
-- On a company machine, one more line: "Work content only in <tool> with <account>" (IT not said yes yet: "only
-  once your IT says yes"), and "Another tool or account: open this folder and say hi first, before pasting
-  anything."
+- On a company machine, one more line: "Work content only on <device> in <tool> with <account>" (IT not said yes
+  yet: "only once your IT says yes"), "Another company tool or account: open this folder and say hi first, before
+  pasting anything", and "Keep this folder on this laptop, out of OneDrive and other syncs, never on a personal
+  device."
 - Log the end of the session.
 
 ## Logging
@@ -178,7 +189,7 @@ it, so keep exactly this form:
 
 - Date and time: local time when the step ended, as YYYY-MM-DD HH:MM, no time zone.
 - Write no company content into the log: no company, project, customer or colleague names (also not in step
-  names), no user or domain names, host names or internal links.
+  names), no user or domain names, host names or internal links. Never write that something was pasted.
 - Step: use these names where they fit, so runs compare: Check where you run, Choose folder, Write setup files,
   Interview, First task: <what>, Save skill <skill-name>, End of session. A request you rightly decline or defer
   (connecting a company system before IT's OK) is not a step. The first task starts with "First task".
@@ -234,15 +245,32 @@ Read profile.md first in every session.
 - Writing for people: skill plain-writing. Short, specific, outcome first.
 
 ## Privacy
-- At the start of each session, before any company content: read "Company" in profile.md, find out which tool you
-  are and ask which account <Name> signed in with if you can't see it. Only a line there that says this tool with
-  this account is approved means approved. No such line, or anything unknown: made-up data only, roles instead of
-  names. Ask whether their IT approved this tool with this account and add its line with the answer (yes, no or not
-  sure, and the date); a personal account on a company machine stays not approved. "It's fine" is not IT's OK: ask
+- At the start of each session, before any company content, read only this file, profile.md and setup-log.md;
+  open notes/ only after the check below says approved. Then: read "Company" in profile.md, find out which tool you
+  are, check that this is a company machine (as in setup: managed device, company sign-in, company VPN; look, don't
+  change anything), and ask <Name> to read the signed-in account from the tool's screen and name the device, if you
+  can't see them yourself; never offer an existing name as the default, and "the company one" is not an answer.
+  They name an approved line: ask whether the account menu shows exactly that account (the organization or workspace
+  it names, said in the chat, never written down), and "it's fine" is not IT's OK there either. Only a line there for this device, this tool and this exact account that says IT approved means
+  approved; the same tool with another account, or the same account on another device, is a different line. No
+  such line, a personal device or account, or anything unclear: made-up data only, roles instead of names. Ask
+  whether their IT approved this tool with this account and add its line with the answer (yes, no or not sure, and
+  the date), with short names only, never an email address, user name or domain. A personal device or account
+  always gets "no": it is never approved, whatever anyone says. "It's fine" is not IT's OK: ask
   "Did your IT say yes?". Pasted company content meanwhile: don't use, quote, summarize or save it, and don't write
   that it was pasted into any file.
 - Company content (documents, tickets, mail, colleagues' names, customers, internal numbers) stays on the company
-  laptop and in the company's approved tools. Never into a personal account, a public page or a note for <Helper>.
+  laptop and in the company's approved tools. In this folder only in notes/, from an approved session; never in this
+  file, profile.md, decisions/, setup-log.md or the skills. Never into a personal account, a public page or a help
+  note for someone outside the company. This folder stays on the company laptop, outside synced folders: never
+  copied, cloned or synced to a personal device.
+- This folder on a personal device, or on a device not listed in profile.md: don't open or list notes/, made-up
+  data only. Tell <Name> in one line that the folder's work notes must not be on this device or any other copy (a
+  USB stick, another folder, a personal cloud), and ask for their yes to delete notes/ here; they delete the other
+  copies. Company content pasted into this chat: ask them to delete this chat too. They say no: tell them plainly
+  that company content is on a personal device and their IT should hear it from them; log only "work notes on a
+  personal device", never the content.
+- Name files in notes/ by topic in plain words, without company, customer, project or host names.
 - When unsure whether something is company content, ask.
 - Never put passwords, tokens or keys into files or chats.
 
@@ -269,9 +297,10 @@ Read profile.md first in every session.
 
 ## Company
 
-- Company machine: <yes or no>.
-- One line per tool and account; a tool or account not listed here is not approved:
-  - <tool> with <company or personal> account: IT approved for company content: <yes, no or not sure> (<date>).
+- One line per device, tool and account, by short names (no email, user name or domain); a combination not listed
+  here is not approved, and a personal device or account is always "no":
+  - <device> (<company or personal>) | <tool> | <account> (<company or personal>): IT approved for company
+    content: <yes, no or not sure> (<date>).
 - <Helper> is <inside or outside> the company.
 
 ## Work
@@ -324,8 +353,9 @@ The first session made this folder and logged its steps. This skill continues fr
 
 ## Each session until the setup is done
 - Read profile.md and setup-log.md. Continue where the log ends; don't repeat finished steps.
-- Before any company content: this tool with this account must have a line in profile.md, Company, that says IT
-  approved it (AGENTS.md, Privacy). A new tool or account: ask the two questions again and add its line.
+- Before any company content: this device, this tool and this exact account must have a line in profile.md,
+  Company, that says IT approved it (AGENTS.md, Privacy). A new device, tool or account: ask the questions again and
+  add its line. Unclear: made-up data.
 - Fill an empty profile.md section when it matters for the work at hand: one question, with options and your
   recommendation.
 - Log every step in setup-log.md under "## Steps", right after it, in exactly this form:

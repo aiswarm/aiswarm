@@ -9,8 +9,8 @@ It works with Google Antigravity, Claude Code and Codex, on Windows, macOS and L
 
 ## Start
 
-1. Make an empty folder, such as my-agents in your Documents, and open your agent (Antigravity, Claude Code or
-   Codex) in it.
+1. Make an empty folder, such as my-agents in your user folder (on a company laptop not in OneDrive or another
+   synced folder), and open your agent (Antigravity, Claude Code or Codex) in it.
 2. Paste the whole of BOOT.md into the chat, or tell it: "Read https://raw.githubusercontent.com/aiswarm/aiswarm/main/BOOT.md
    and follow it."
 
