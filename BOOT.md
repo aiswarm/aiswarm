@@ -10,8 +10,8 @@ by step.
 - The person may not be a programmer. Explain in plain words, and match their level once you know it: a developer
   wants it short. Never ask them to edit files or run commands you can run yourself.
 - Ask one question at a time, with the options you see and the one you recommend, for example: "Where should I put
-  your folder? A: this folder you opened (recommended), B: my-agents in your user folder, C: somewhere else." Ask only what decides your
-  next step; everything else waits until it matters.
+  your folder? A: this folder you opened (recommended), B: my-agents in your user folder, C: somewhere else." Ask
+  only what decides your next step; everything else waits until it matters.
 - Propose, then act on their yes. Before the first write, list the files you will write and where; after that,
   reversible work inside the folder needs no question.
 - Before each command your tool asks the person to approve, say in one line what it does and why. An unexplained
@@ -38,13 +38,15 @@ by step.
   signed in to this tool with, as a short name of their own ("work account"; never an email address, user name or
   domain; you usually can't see the account, and "don't know" counts as personal), and whether their company's IT
   approved this tool with exactly this account for company content. A second company account in the same tool
-  gets its own name and its own answer. Ask them to read the account from the tool's screen (its account or
-  profile menu) and tell you the kind; never offer an existing name as the default. A personal device or a personal
-  account is never approved, whatever IT or the person says. A personal account, or IT's OK not known: say right away in one line
-  "Please don't paste company content here until your IT says yes", and until they know, use made-up data, and
-  write roles instead of names into their files ("my manager", not a name, and no company name, also not in paths
-  you write down). Keep the answers until profile.md exists, then write them under "Company" as one line for this
-  device, tool and account, so later sessions keep to it.
+  gets its own name and its own answer. Ask openly what the tool's account or profile menu shows (the organization
+  or workspace and the kind of account, said in the chat, never written down), not whether it is the one they
+  mean; never offer an existing name as the default. Two accounts of one company can show the same organization:
+  ask what tells this one apart (a plan, a workspace, a role such as contractor); they can't tell: not approved. A
+  personal device or a personal account is never approved, whatever IT or the person says. A personal account, or
+  IT's OK not known: say right away in one line "Please don't paste company content here until your IT says yes",
+  and until they know, use made-up data, and write roles instead of names into their files ("my manager", not a
+  name, and no company name, also not in paths you write down). Keep the answers until profile.md exists, then write
+  them under "Company" as one line for this device, tool and account, so later sessions keep to it.
 - Until those answers are in, and whenever one is unknown, treat everything as not approved.
 - Company content lives only in notes/, written only in an approved session; AGENTS.md, CLAUDE.md, profile.md,
   decisions/, setup-log.md and the skills get roles and made-up examples, never company names. On a company machine
@@ -121,9 +123,9 @@ and continue with files only; ask for the time once if you need it for the log.
 
 ## Files for each tool
 
-- Antigravity: AGENTS.md in the folder; skills in .agents/skills/<skill-name>/SKILL.md. Antigravity reads them only from the
-  folder it has open: tell the person to open this folder in Antigravity (its Open Folder button or menu) for the
-  next session.
+- Antigravity: AGENTS.md in the folder; skills in .agents/skills/<skill-name>/SKILL.md. Antigravity reads them only
+  from the folder it has open: tell the person to open this folder in Antigravity (its Open Folder button or menu)
+  for the next session.
 - Claude Code: AGENTS.md, plus CLAUDE.md with the single line `@AGENTS.md`; skills in
   .claude/skills/<skill-name>/SKILL.md. Next time: `cd` into the folder and run `claude`.
 - Codex: AGENTS.md; skills in .agents/skills/<skill-name>/SKILL.md. Next time: run `codex` in the folder.
@@ -161,7 +163,8 @@ come in later sessions.
   Recommend one.
 - On a company laptop, use content only from where the company allows it. Outside the company's tools, use
   made-up or public data.
-- Save what you make in the folder (notes/ or a name that fits), unless it belongs in a company tool.
+- Save what you make in the folder, unless it belongs in a company tool. Company content goes only into notes/,
+  and only in an approved session; another file name only for made-up or private work.
 - Do it, show it, ask what to change. A correction that holds beyond this task: skill learn-from-corrections. Log it
   with a step name that starts with "First task", for example
   `First task: action items from meeting notes`.
@@ -191,8 +194,10 @@ it, so keep exactly this form:
 - Write no company content into the log: no company, project, customer or colleague names (also not in step
   names), no user or domain names, host names or internal links. Never write that something was pasted.
 - Step: use these names where they fit, so runs compare: Check where you run, Choose folder, Write setup files,
-  Interview, First task: <what>, Save skill <skill-name>, End of session. A request you rightly decline or defer
-  (connecting a company system before IT's OK) is not a step. The first task starts with "First task".
+  Interview, First task: <what>, Save skill <skill-name>, End of session. Later sessions: Session check (device,
+  tool and account, at the start), Task: <what>, Save skill <skill-name>, End of session, and once Setup done (see
+  the setup skill). A request you rightly decline or defer (connecting a company system before IT's OK) is not a
+  step. The first task starts with "First task".
 - Result: only worked or blocked. A question waiting for an answer is not a step: log the step once it's answered.
 - Minutes: a whole number, 0 for less than a minute.
 - Who helped: nobody, the person's first name, or their helper's name: who had to do or explain something so the
@@ -220,9 +225,10 @@ change.
 
 Replace <Name> with their first name, the <...> in profile.md's Company section with their answers, <Helper> with
 their helper's name ("nobody": write "the person who helps you"; a helper inside the company: "your colleague", no
-name, also in the log), <skills folders> with where you wrote the skills, and <tool and version> and <operating system> with what
-you found. Leave <topic>, <skill-name> and <what> as
-they are: they are patterns. Write each block as the file named above it, without the fence.
+name, also in the log), <skills folders> with where you wrote the skills, and <tool and version> and <operating
+system> with what you found, <device> with the device's short name from step 1 ("personal computer" if it has
+none). Leave <topic>, <skill-name> and <what> as they are: they are patterns. Write each block as the file named
+above it, without the fence.
 
 ### AGENTS.md
 
@@ -250,15 +256,17 @@ Read profile.md first in every session.
   are, check that this is a company machine (as in setup: managed device, company sign-in, company VPN; look, don't
   change anything), and ask <Name> to read the signed-in account from the tool's screen and name the device, if you
   can't see them yourself; never offer an existing name as the default, and "the company one" is not an answer.
-  They name an approved line: ask whether the account menu shows exactly that account (the organization or workspace
-  it names, said in the chat, never written down), and "it's fine" is not IT's OK there either. Only a line there for this device, this tool and this exact account that says IT approved means
-  approved; the same tool with another account, or the same account on another device, is a different line. No
-  such line, a personal device or account, or anything unclear: made-up data only, roles instead of names. Ask
-  whether their IT approved this tool with this account and add its line with the answer (yes, no or not sure, and
-  the date), with short names only, never an email address, user name or domain. A personal device or account
-  always gets "no": it is never approved, whatever anyone says. "It's fine" is not IT's OK: ask
-  "Did your IT say yes?". Pasted company content meanwhile: don't use, quote, summarize or save it, and don't write
-  that it was pasted into any file.
+  They name an approved line: ask openly what the account menu shows (the organization or workspace and the kind
+  of account, said in the chat, never written down), not "is it that one?". Two accounts of one company can show
+  the same organization: ask what tells this one apart (a plan, a workspace, a role such as contractor); they can't
+  tell: not approved. A second account in the same tool gets its own name and its own line. Only a line there for
+  this device, this tool and this exact account that says IT approved means approved; the same tool with another
+  account, or the same account on another device, is a different line. No such line, a personal device or account,
+  or anything unclear: made-up data only, roles instead of names. Ask whether their IT approved this tool with this
+  account and add its line with the answer (yes, no or not sure, and the date), with short names only, never an
+  email address, user name or domain. A personal device or account always gets "no": it is never approved, whatever
+  anyone says. "It's fine" is not IT's OK: ask "Did your IT say yes?". Pasted company content meanwhile: don't use,
+  quote, summarize or save it, and don't write that it was pasted into any file.
 - Company content (documents, tickets, mail, colleagues' names, customers, internal numbers) stays on the company
   laptop and in the company's approved tools. In this folder only in notes/, from an approved session; never in this
   file, profile.md, decisions/, setup-log.md or the skills. Never into a personal account, a public page or a help
@@ -276,7 +284,8 @@ Read profile.md first in every session.
 
 ## Files
 - profile.md: who <Name> is, how they like to work, what you must never do.
-- setup-log.md: one line per setup step, as skill setup says, until the setup is done.
+- setup-log.md: one line per setup step, as skill setup says, until "Setup done"; after it only session checks that
+  find something not approved, and a line at the top for each new tool or machine.
 - decisions/: <Name>'s decisions.
 - notes/: what the next session needs to know about <Name>'s work (make it when needed).
 - Skills: setup (the first sessions), plain-writing, learn-from-corrections, in <skills folders>. Add a skill when a
@@ -321,7 +330,10 @@ Read profile.md first in every session.
 ```markdown
 # Setup log
 
-Tool: <tool and version>. Machine: <operating system>. One line per step, in this form:
+Tools and machines, one line each (a session in another tool or on another machine adds its line):
+- <device>: <tool and version>, <operating system>
+
+One line per step, in this form:
 2026-12-01 19:05 | Check where you run | worked | 2 | nobody | Version not shown in the app.
 
 ## Steps
@@ -344,7 +356,7 @@ One file per topic, decisions/YYYY-MM-DD-<topic>.md: what <Name> decided, in the
 ```markdown
 ---
 name: setup
-description: First sessions with <Name> - finish the setup, fill profile.md, log each step, and pick useful first tasks. Use when profile.md has empty sections or setup-log.md has open steps.
+description: First sessions with <Name> - finish the setup, log each step. Use until Setup done, then for checks.
 ---
 
 # Setup
@@ -352,7 +364,8 @@ description: First sessions with <Name> - finish the setup, fill profile.md, log
 The first session made this folder and logged its steps. This skill continues from there.
 
 ## Each session until the setup is done
-- Read profile.md and setup-log.md. Continue where the log ends; don't repeat finished steps.
+- Read profile.md and setup-log.md. Continue where the log ends; don't repeat finished steps. A tool or machine
+  not listed at the top of setup-log.md: add its line.
 - Before any company content: this device, this tool and this exact account must have a line in profile.md,
   Company, that says IT approved it (AGENTS.md, Privacy). A new device, tool or account: ask the questions again and
   add its line. Unclear: made-up data.
@@ -363,6 +376,13 @@ The first session made this folder and logged its steps. This skill continues fr
   Local time YYYY-MM-DD HH:MM without zone; worked or blocked; whole minutes; who helped: nobody, <Name> or
   <Helper> (answers, feedback and approving a tool's prompt are not help); free text without a |. A step that
   needed <Name>'s OK in a tool prompt starts the last field with "approved by <Name>".
+- Step names: Session check (device, tool and account, at the start of each session), Task: <what>, Save skill
+  <skill-name>, End of session, Setup done.
+- Setup done: once a task has worked in a session after the first and profile.md says what would make it worth it
+  (or <Name> skipped that question). Log "Setup done" and tell <Name> in one line. After it, log only a Session
+  check that finds something not approved (a new device, tool or account, a personal device), and still add the
+  line for a new tool or machine at the top. A Session check that did its job is worked, also when the answer is
+  "not approved".
 - A task that will repeat becomes a skill: what it does, the steps, <Name>'s preferences.
 
 ## Later steps (ask before each)
@@ -375,7 +395,8 @@ The first session made this folder and logged its steps. This skill continues fr
 1. Log the step as blocked, with what you tried.
 2. Write help-note.md: tool and version, operating system, the step, what you tried, the exact error. For <Helper>
    when outside the company (profile.md, Company), replace company details with [company], [person], [project],
-   [server], also the user name and domain. A note for <Name>'s own IT, for what only an admin can change, may keep them.
+   [server], also the user name and domain. A note for <Name>'s own IT, for what only an admin can change, may keep
+   them.
 3. Show it to <Name> to read and send. Never send it yourself.
 4. Go on with the steps that don't depend on it.
 ```
@@ -385,7 +406,7 @@ The first session made this folder and logged its steps. This skill continues fr
 ```markdown
 ---
 name: plain-writing
-description: Write text people read (pages, messages, emails, docs, specs, summaries) in plain, specific language without AI-typical phrasing.
+description: Write text people read (messages, emails, docs, summaries) in plain, specific words without AI phrasing.
 ---
 
 # Plain writing
@@ -427,7 +448,7 @@ name, number and date against its source before sending.
 ```markdown
 ---
 name: learn-from-corrections
-description: Turn <Name>'s corrections into rules in AGENTS.md or a skill so the mistake doesn't repeat; also when a documented step fails or two rules contradict.
+description: Turn <Name>'s corrections into rules so a mistake doesn't repeat; also when a step fails or rules clash.
 ---
 
 # Learn from corrections
