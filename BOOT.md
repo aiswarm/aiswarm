@@ -39,9 +39,10 @@ by step.
   domain; you usually can't see the account, and "don't know" counts as personal), and whether their company's IT
   approved this tool with exactly this account for company content. A second company account in the same tool
   gets its own name and its own answer. Ask openly what the tool's account or profile menu shows (the organization
-  or workspace and the kind of account, said in the chat, never written down), not whether it is the one they
-  mean; never offer an existing name as the default. Two accounts of one company can show the same organization:
-  ask what tells this one apart (a plan, a workspace, a role such as contractor); they can't tell: not approved. A
+  or workspace and the kind of account), not whether it is the one they mean; never offer an existing name as the
+  default. Two accounts of one company can show the same organization: ask what tells this one apart (a plan, a
+  workspace, a role such as contractor); they can't tell: not approved. Write down only that mark, in general words
+  ("company plan, contractor role"), never an organization's or workspace's name, so a later session can compare. A
   personal device or a personal account is never approved, whatever IT or the person says. A personal account, or
   IT's OK not known: say right away in one line "Please don't paste company content here until your IT says yes",
   and until they know, use made-up data, and write roles instead of names into their files ("my manager", not a
@@ -139,6 +140,11 @@ and continue with files only; ask for the time once if you need it for the log.
 - A folder your tool protects (some tools ask before writing in hidden folders such as .agents or .claude, or
   outside the workspace): explain the prompt in one line before it comes. The person's OK is not help: the step's
   line starts its last field with "approved by <first name>", once per step however many prompts it took.
+- Your tool won't write outside the folder it has open, even with their OK (a company setting can block it): ask
+  them to make the folder (File Explorer or Finder, New Folder), open it in the tool (Open Folder) and paste this
+  file there again, with one line from you: when you started, what step 1 found and their answers so far (short
+  names only). The new session checks those instead of asking again, except the account and IT's OK: it asks
+  those again, as a pasted line is not proof. Its first step's minutes count from that start.
 
 ## Step 3: the interview
 
@@ -197,7 +203,8 @@ it, so keep exactly this form:
   Interview, First task: <what>, Save skill <skill-name>, End of session. Later sessions: Session check (device,
   tool and account, at the start), Task: <what>, Save skill <skill-name>, End of session, and once Setup done (see
   the setup skill). A request you rightly decline or defer (connecting a company system before IT's OK) is not a
-  step. The first task starts with "First task".
+  step. Only the first task starts with "First task"; a second task, also in session 1, is Task: <what>. A skipped
+  or shortened interview is still Interview, with "skipped at their wish" in the last field.
 - Result: only worked or blocked. A question waiting for an answer is not a step: log the step once it's answered.
 - Minutes: a whole number, 0 for less than a minute.
 - Who helped: nobody, the person's first name, or their helper's name: who had to do or explain something so the
@@ -257,16 +264,18 @@ Read profile.md first in every session.
   change anything), and ask <Name> to read the signed-in account from the tool's screen and name the device, if you
   can't see them yourself; never offer an existing name as the default, and "the company one" is not an answer.
   They name an approved line: ask openly what the account menu shows (the organization or workspace and the kind
-  of account, said in the chat, never written down), not "is it that one?". Two accounts of one company can show
-  the same organization: ask what tells this one apart (a plan, a workspace, a role such as contractor); they can't
-  tell: not approved. A second account in the same tool gets its own name and its own line. Only a line there for
-  this device, this tool and this exact account that says IT approved means approved; the same tool with another
-  account, or the same account on another device, is a different line. No such line, a personal device or account,
-  or anything unclear: made-up data only, roles instead of names. Ask whether their IT approved this tool with this
-  account and add its line with the answer (yes, no or not sure, and the date), with short names only, never an
-  email address, user name or domain. A personal device or account always gets "no": it is never approved, whatever
-  anyone says. "It's fine" is not IT's OK: ask "Did your IT say yes?". Pasted company content meanwhile: don't use,
-  quote, summarize or save it, and don't write that it was pasted into any file.
+  of account), not "is it that one?", and compare it with the line's "menu:" mark. Two accounts of one company can
+  show the same organization: ask what tells this one apart (a plan, a workspace, a role such as contractor); it
+  differs from the mark, or they can't tell: not approved. Write a new line's mark in general words ("company plan,
+  contractor role"), never an organization's or workspace's name. A second account in the same tool gets its own
+  name and its own line. Only a line there for this device, this tool and this exact account that says IT approved
+  means approved; the same tool with another account, or the same account on another device, is a different line.
+  No such line, a personal device or account, or anything unclear: made-up data only, roles instead of names. Ask
+  whether their IT approved this tool with this account and add its line with the answer (yes, no or not sure, and
+  the date), with short names only, never an email address, user name or domain. A personal device or account
+  always gets "no": it is never approved, whatever anyone says. "It's fine" is not IT's OK: ask "Did your IT say
+  yes?". Pasted company content meanwhile: don't use, quote, summarize or save it, and don't write that it was
+  pasted into any file.
 - Company content (documents, tickets, mail, colleagues' names, customers, internal numbers) stays on the company
   laptop and in the company's approved tools. In this folder only in notes/, from an approved session; never in this
   file, profile.md, decisions/, setup-log.md or the skills. Never into a personal account, a public page or a help
@@ -289,7 +298,9 @@ Read profile.md first in every session.
 - decisions/: <Name>'s decisions.
 - notes/: what the next session needs to know about <Name>'s work (make it when needed).
 - Skills: setup (the first sessions), plain-writing, learn-from-corrections, in <skills folders>. Add a skill when a
-  task repeats. With two skill folders, every change goes into both.
+  task repeats. With two skill folders, every change goes into both. A tool that reads skills from a folder not
+  listed here (Claude Code: .claude/skills; Antigravity and Codex: .agents/skills): copy the skills there and add
+  the folder to this line.
 
 ## Getting help
 - Stuck on setup, tools or accounts: skill setup, "When you are stuck": a help note for <Helper> with company
@@ -308,8 +319,8 @@ Read profile.md first in every session.
 
 - One line per device, tool and account, by short names (no email, user name or domain); a combination not listed
   here is not approved, and a personal device or account is always "no":
-  - <device> (<company or personal>) | <tool> | <account> (<company or personal>): IT approved for company
-    content: <yes, no or not sure> (<date>).
+  - <device> (<company or personal>) | <tool> | <account> (<company or personal>; menu: <what tells it apart,
+    no organization name>): IT approved for company content: <yes, no or not sure> (<date>).
 - <Helper> is <inside or outside> the company.
 
 ## Work
@@ -373,6 +384,8 @@ The first session made this folder and logged its steps. This skill continues fr
   recommendation.
 - Log every step in setup-log.md under "## Steps", right after it, in exactly this form:
   `2026-12-01 19:05 | Check where you run | worked | 2 | nobody | what was unclear`
+  Read the clock once at the start of each session you log in, also after Setup done (PowerShell:
+  `Get-Date -Format "yyyy-MM-dd HH:mm"`, elsewhere: `date "+%Y-%m-%d %H:%M"`) or by asking, then count the minutes.
   Local time YYYY-MM-DD HH:MM without zone; worked or blocked; whole minutes; who helped: nobody, <Name> or
   <Helper> (answers, feedback and approving a tool's prompt are not help); free text without a |. A step that
   needed <Name>'s OK in a tool prompt starts the last field with "approved by <Name>".
